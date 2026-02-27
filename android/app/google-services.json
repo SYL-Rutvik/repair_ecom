@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "768705591496",
+    "project_id": "rain-edu-tech",
+    "storage_bucket": "rain-edu-tech.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:768705591496:android:3cd69e17353eb9a8be8dfd",
+        "android_client_info": {
+          "package_name": "com.example.repair_ecom"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "768705591496-kaihuqc2gbu3fpo3mj4epr1fcdcob0so.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7WCNb3wfsxbGstSJwfeLpFpc2gZfTc5k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "768705591496-kaihuqc2gbu3fpo3mj4epr1fcdcob0so.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
