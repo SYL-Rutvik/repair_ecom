@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../../services/repair_service.dart';
 import '../../models/repair_request_model.dart';
 import 'package:intl/intl.dart';
+import 'employee_job_detail_screen.dart';
 
 class AssignedJobsTab extends StatefulWidget {
   const AssignedJobsTab({super.key});
@@ -34,44 +35,6 @@ class _AssignedJobsTabState extends State<AssignedJobsTab> {
     }
   }
 
-  void _showUpdateDialog(RepairRequestModel request) {
-    String newStatus = request.status;
-
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: const Text('Update Job Status'),
-          content: DropdownButtonFormField<String>(
-            value: newStatus,
-            decoration: const InputDecoration(labelText: 'Status'),
-            items: const [
-              DropdownMenuItem(value: 'assigned', child: Text('Assigned')),
-              DropdownMenuItem(value: 'in-progress', child: Text('In Progress')),
-              DropdownMenuItem(value: 'completed', child: Text('Completed')),
-            ],
-            onChanged: (val) {
-              if (val != null) setState(() => newStatus = val);
-            },
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
-            ),
-            ElevatedButton(
-              onPressed: () async {
-                await _repairService.updateRequestStatus(request.id, newStatus);
-                if (context.mounted) Navigator.pop(context);
-              },
-              child: const Text('Update'),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     if (_currentEmployeeId.isEmpty) {
@@ -101,24 +64,69 @@ class _AssignedJobsTabState extends State<AssignedJobsTab> {
           itemBuilder: (context, index) {
             final job = jobs[index];
             return Card(
-              margin: const EdgeInsets.only(bottom: 16),
-              child: ListTile(
-                title: Text('${job.deviceType} Repair'),
-                subtitle: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(height: 8),
-                    Text('Issue: ${job.issueDescription}'),
-                    const SizedBox(height: 4),
-                    Text('Created: ${_formatDate(job.createdAt)}', style: const TextStyle(fontSize: 12)),
-                  ],
-                ),
-                trailing: TextButton(
-                  onPressed: () => _showUpdateDialog(job),
-                  style: TextButton.styleFrom(
-                    foregroundColor: _getStatusColor(job.status),
+              elevation: 2,
+              margin: const EdgeInsets.only(bottom: 12),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => EmployeeJobDetailScreen(job: job),
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: _getStatusColor(job.status).withOpacity(0.1),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(Icons.build, color: _getStatusColor(job.status)),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              job.deviceType,
+                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              job.issueDescription,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(color: Colors.grey),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              _formatDate(job.createdAt),
+                              style: const TextStyle(fontSize: 12, color: Colors.grey),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: _getStatusColor(job.status),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          job.status.toUpperCase(),
+                          style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ],
                   ),
-                  child: Text(job.status.toUpperCase()),
                 ),
               ),
             );

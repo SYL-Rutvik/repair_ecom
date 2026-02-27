@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'admin_home_view.dart'; // The request list logic
-import 'manage_employees_view.dart'; // The new employee management logic
+import 'manage_users_view.dart'; // The new users management logic
 
 class AdminDashboard extends StatefulWidget {
   const AdminDashboard({super.key});
@@ -16,14 +16,14 @@ class _AdminDashboardState extends State<AdminDashboard> {
   // List of views for the Bottom Nav
   final List<Widget> _views = [
     const AdminHomeView(), // View 0: Requests
-    const ManageEmployeesView(), // View 1: Employees
+    const ManageUsersView(), // View 1: Users
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(_selectedIndex == 0 ? "Service Requests" : "Manage Staff"),
+        title: Text(_selectedIndex == 0 ? "Service Requests" : "Users"),
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
@@ -32,19 +32,19 @@ class _AdminDashboardState extends State<AdminDashboard> {
         ],
       ),
       body: _views[_selectedIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
-        onTap: (index) => setState(() => _selectedIndex = index),
-        items: const [
-          BottomNavigationBarItem(
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+        destinations: const [
+          NavigationDestination(
             icon: Icon(Icons.build_circle_outlined),
-            activeIcon: Icon(Icons.build_circle),
+            selectedIcon: Icon(Icons.build_circle, color: Color(0xFF0d6efd)),
             label: "Requests",
           ),
-          BottomNavigationBarItem(
+          NavigationDestination(
             icon: Icon(Icons.people_outline),
-            activeIcon: Icon(Icons.people),
-            label: "Employees",
+            selectedIcon: Icon(Icons.people, color: Color(0xFF0d6efd)),
+            label: "Users",
           ),
         ],
       ),

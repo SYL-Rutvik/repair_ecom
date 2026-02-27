@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../services/auth_service.dart';
 import 'assigned_jobs_tab.dart';
+import 'employee_profile_tab.dart';
 
 class EmployeeDashboard extends StatefulWidget {
   const EmployeeDashboard({super.key});
@@ -14,7 +15,7 @@ class _EmployeeDashboardState extends State<EmployeeDashboard> {
 
   final List<Widget> _tabs = [
     const AssignedJobsTab(),
-    const Center(child: Text("Profile Settings")), // Placeholder for future
+    const EmployeeProfileTab(),
   ];
 
   @override
@@ -30,16 +31,18 @@ class _EmployeeDashboardState extends State<EmployeeDashboard> {
         ],
       ),
       body: _tabs[_currentIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        onTap: (index) => setState(() => _currentIndex = index),
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.build),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _currentIndex,
+        onDestinationSelected: (index) => setState(() => _currentIndex = index),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.build_outlined),
+            selectedIcon: Icon(Icons.build, color: Color(0xFF0d6efd)),
             label: 'My Jobs',
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person, color: Color(0xFF0d6efd)),
             label: 'Profile',
           ),
         ],

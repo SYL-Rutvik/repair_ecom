@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../../../../services/repair_service.dart';
 import '../../../../models/repair_request_model.dart';
 import 'package:intl/intl.dart';
+import 'customer_request_detail_screen.dart';
 
 class MyRequestsTab extends StatelessWidget {
   const MyRequestsTab({super.key});
@@ -54,25 +55,35 @@ class MyRequestsTab extends StatelessWidget {
                     final req = requests[index];
                     return Card(
                       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                      child: ListTile(
-                        leading: const Icon(Icons.build_circle, size: 40, color: Colors.blueGrey),
-                        title: Text(req.deviceType),
-                        subtitle: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(req.issueDescription),
-                            Text(
-                              DateFormat('MMM dd, yyyy').format(req.createdAt),
-                              style: const TextStyle(fontSize: 12, color: Colors.grey),
+                      child: InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => CustomerRequestDetailScreen(request: req),
                             ),
-                          ],
-                        ),
-                        trailing: Chip(
-                          label: Text(
-                            req.status.toUpperCase(),
-                            style: const TextStyle(color: Colors.white, fontSize: 10),
+                          );
+                        },
+                        child: ListTile(
+                          leading: const Icon(Icons.build_circle, size: 40, color: Colors.blueGrey),
+                          title: Text(req.deviceType),
+                          subtitle: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(req.issueDescription),
+                              Text(
+                                DateFormat('MMM dd, yyyy').format(req.createdAt),
+                                style: const TextStyle(fontSize: 12, color: Colors.grey),
+                              ),
+                            ],
                           ),
-                          backgroundColor: _getStatusColor(req.status),
+                          trailing: Chip(
+                            label: Text(
+                              req.status.toUpperCase(),
+                              style: const TextStyle(color: Colors.white, fontSize: 10),
+                            ),
+                            backgroundColor: _getStatusColor(req.status),
+                          ),
                         ),
                       ),
                     );

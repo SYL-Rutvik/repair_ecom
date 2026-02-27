@@ -53,5 +53,21 @@ class AuthService {
     }
   }
 
+  Future<void> updateUserProfile(String uid, String name, String phoneNumber) async {
+    try {
+      await _db.collection('users').doc(uid).update({
+        'name': name,
+        'phoneNumber': phoneNumber,
+      });
+      // Optionally update Firebase Auth display name as well
+      User? user = _auth.currentUser;
+      if (user != null && user.uid == uid) {
+        await user.updateDisplayName(name);
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
   Future<void> signOut() async => await _auth.signOut();
 }

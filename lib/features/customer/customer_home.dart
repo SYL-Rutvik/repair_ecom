@@ -36,40 +36,32 @@ class _CustomerHomeState extends State<CustomerHome> {
       // Material 3 Navigation Bar
       bottomNavigationBar: NavigationBar(
         elevation: 10,
-        backgroundColor: const Color(0xFF0F172A), // Matching your Dark Theme
-        indicatorColor: const Color(0xFF2563EB).withOpacity(0.2),
         selectedIndex: _currentIndex,
         onDestinationSelected: (int index) {
           setState(() {
             _currentIndex = index;
           });
         },
-        // Using LucideIcons to match your Repair Wizard style
+        // Using LucideIcons for a clean look
         destinations: const [
           NavigationDestination(
-            icon: Icon(LucideIcons.home, color: Colors.white60),
-            selectedIcon: Icon(LucideIcons.home, color: Color(0xFF2563EB)),
+            icon: Icon(LucideIcons.home),
+            selectedIcon: Icon(LucideIcons.home, color: Color(0xFF0d6efd)),
             label: 'Home',
           ),
           NavigationDestination(
-            icon: Icon(LucideIcons.clipboardList, color: Colors.white60),
-            selectedIcon: Icon(
-              LucideIcons.clipboardList,
-              color: Color(0xFF2563EB),
-            ),
+            icon: Icon(LucideIcons.clipboardList),
+            selectedIcon: Icon(LucideIcons.clipboardList, color: Color(0xFF0d6efd)),
             label: 'Requests',
           ),
           NavigationDestination(
-            icon: Icon(LucideIcons.shoppingBag, color: Colors.white60),
-            selectedIcon: Icon(
-              LucideIcons.shoppingBag,
-              color: Color(0xFF2563EB),
-            ),
+            icon: Icon(LucideIcons.shoppingBag),
+            selectedIcon: Icon(LucideIcons.shoppingBag, color: Color(0xFF0d6efd)),
             label: 'Shop',
           ),
           NavigationDestination(
-            icon: Icon(LucideIcons.user, color: Colors.white60),
-            selectedIcon: Icon(LucideIcons.user, color: Color(0xFF2563EB)),
+            icon: Icon(LucideIcons.user),
+            selectedIcon: Icon(LucideIcons.user, color: Color(0xFF0d6efd)),
             label: 'Profile',
           ),
         ],
